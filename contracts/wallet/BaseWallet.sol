@@ -101,16 +101,23 @@ contract BaseWallet {
      * @param _value The value of the transaction.
      * @param _data The data of the transaction.
      */
-    function invoke(address _target, uint _value, bytes calldata _data) external moduleOnly {
+    function invoke(address _target, uint _value, bytes calldata _data) external moduleOnly returns (bytes memory _result) {
+        bool success;
         // solium-disable-next-line security/no-call-value
-        (bool success, ) = _target.call.value(_value)(_data);
-        require(success, "BW: call to target failed");
+        (success, _result) = _target.call.value(_value)(_data);
+        if(!success) {
+            // solium-disable-next-line security/no-inline-assembly
+            assembly {
+                // _result = {result_length:32}{sig:4}{pos:32}{revert_reason_length:32}{revert_reason}
+                revert(add(_result, 0x64), add(_result, 0x44))
+            }
+        }
         emit Invoked(msg.sender, _target, _value, _data);
     }
 
     /**
      * @dev This method makes it possible for the wallet to comply to interfaces expecting the wallet to
-     * implement specific static methods. It delegates the static call to a target contract if the data corresponds 
+     * implement specific static methods. It delegates the static call to a target contract if the data corresponds
      * to an enabled method, or logs the call otherwise.
      */
     function() external payable {
