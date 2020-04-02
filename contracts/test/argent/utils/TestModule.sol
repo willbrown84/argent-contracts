@@ -6,7 +6,7 @@ import "../../../modules/common/RelayerModule.sol";
 /**
  * @title TestModule
  * @dev Basic test module.
- * @author Julien Niset - <julien@argent.im>
+ * @author Julien Niset - <julien@argent.xyz>
  */
 contract TestModule is BaseModule, RelayerModule {
 
@@ -22,6 +22,13 @@ contract TestModule is BaseModule, RelayerModule {
 
     function invalidOwnerChange(BaseWallet _wallet) external {
         _wallet.setOwner(address(0)); // this should fail
+    }
+
+    function setIntOwnerOnly(BaseWallet _wallet, uint _val) external onlyWalletOwner(_wallet) {
+        uintVal = _val;
+    }
+    function clearInt() external {
+        uintVal = 0;
     }
 
     function init(BaseWallet _wallet) public onlyWallet(_wallet) {
