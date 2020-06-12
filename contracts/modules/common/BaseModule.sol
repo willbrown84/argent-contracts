@@ -81,7 +81,7 @@ contract BaseModule is IModule {
     }
 
     /**
-    * @dev Utility method enbaling anyone to recover ERC20 token sent to the
+    * @dev Utility method enabling anyone to recover ERC20 token sent to the
     * module by mistake and transfer them to the Module Registry.
     * @param _token The token to recover.
     */
