@@ -24,39 +24,9 @@ pragma solidity >=0.5.4 <0.7.0;
  * @author Julien Niset - <julien@argent.xyz>
  */
 interface IModule {
-
-    enum OwnerSignature {
-        Anyone,             // Anyone
-        Required,           // Owner required
-        Optional,           // Owner and/or guardians
-        Disallowed          // guardians only
-    }
-
-    /**
-    * @notice Utility method to recover any ERC20 token that was sent to the module by mistake.
-    * @param _token The token to recover.
-    */
-    function recoverToken(address _token) external;
-
     /**
      * @notice Inits a module for a wallet by e.g. setting some wallet specific parameters in storage.
      * @param _wallet The wallet.
      */
     function init(address _wallet) external;
-
-    /**
-     * @notice Adds a module to a wallet. Cannot execute when wallet is locked (or under recovery)
-     * @param _wallet The target wallet.
-     * @param _module The modules to authorise.
-     */
-    function addModule(address _wallet, address _module) external;
-
-    /**
-    * @notice Gets the number of valid signatures that must be provided to execute a
-    * specific relayed transaction.
-    * @param _wallet The target wallet.
-    * @param _data The data of the relayed transaction.
-    * @return The number of required signatures and the wallet owner signature requirement.
-    */
-    function getRequiredSignatures(address _wallet, bytes calldata _data) external view returns (uint256, OwnerSignature);
 }
