@@ -55,7 +55,7 @@ contract Managed is Owned {
     * @notice Revokes a manager.
     * @param _manager The address of the manager.
     */
-    function revokeManager(address _manager) external onlyOwner {
+    function revokeManager(address _manager) external virtual onlyOwner {
         require(managers[_manager] == true, "M: Target must be an existing manager");
         delete managers[_manager];
         emit ManagerRevoked(_manager);
