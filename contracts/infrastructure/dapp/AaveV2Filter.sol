@@ -30,19 +30,15 @@ contract AaveV2Filter is IFilter {
             return false;
         }
         bytes4 method = getMethod(_data);
-        // LendingPool methods
-        if (_spender == _to) {
-            // only allow deposits and withdrawals with wallet as beneficiary
-            if(method == DEPOSIT || method == WITHDRAW) {
-                (,, address beneficiary) = abi.decode(_data[4:], (address, uint256, address));   
-                return beneficiary == _wallet;
-            }
-            return false;
-        // ERC20 methods
-        } else {
-            // only allow approve
-            return (method == ERC20_APPROVE);
+
+        // only allow deposits and withdrawals with wallet as beneficiary
+        if(method == DEPOSIT || method == WITHDRAW) {
+            (,, address beneficiary) = abi.decode(_data[4:], (address, uint256, address));   
+            return beneficiary == _wallet;
         }
+
+        // only allow approve (LendingPool can only transfer a valid asset => no need to validate the token address here)
+        return (method == ERC20_APPROVE);
     }
 
     function getMethod(bytes memory _data) internal pure returns (bytes4 method) {

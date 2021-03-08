@@ -36,8 +36,6 @@ const SECURITY_PERIOD = 2;
 const SECURITY_WINDOW = 2;
 const LOCK_PERIOD = 4;
 const RECOVERY_PERIOD = 4;
-
-// Constants
 const DECIMALS = 18; // number of decimal for TOKEN_A, TOKEN_B contracts
 
 const RelayManager = require("../utils/relay-manager");
