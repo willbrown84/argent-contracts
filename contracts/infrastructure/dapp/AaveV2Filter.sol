@@ -16,9 +16,9 @@
 // SPDX-License-Identifier: GPL-3.0-only
 pragma solidity ^0.6.12;
 
-import "./IFilter.sol";
+import "./BaseFilter.sol";
 
-contract AaveV2Filter is IFilter {
+contract AaveV2Filter is BaseFilter {
 
     bytes4 private constant DEPOSIT = bytes4(keccak256("deposit(address,uint256,address,uint16)"));
     bytes4 private constant WITHDRAW = bytes4(keccak256("withdraw(address,uint256,address)"));
@@ -39,12 +39,5 @@ contract AaveV2Filter is IFilter {
 
         // only allow approve (LendingPool can only transfer a valid asset => no need to validate the token address here)
         return (method == ERC20_APPROVE);
-    }
-
-    function getMethod(bytes memory _data) internal pure returns (bytes4 method) {
-        // solhint-disable-next-line no-inline-assembly
-        assembly {
-            method := mload(add(_data, 0x20))
-        }
     }
 }
