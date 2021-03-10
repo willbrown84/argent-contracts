@@ -23,7 +23,7 @@ contract CompoundCTokenFilter is BaseFilter {
     bytes4 private constant CTOKEN_REPAY_BORROW_BEHALF = bytes4(keccak256("repayBorrowBehalf(address,uint256)"));
     bytes4 private constant ERC20_APPROVE = bytes4(keccak256("approve(address,uint256)"));
 
-    address internal immutable underlying;
+    address public immutable underlying;
 
     constructor (address _underlying) public {
         underlying = _underlying;
