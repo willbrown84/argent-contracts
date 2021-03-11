@@ -16,23 +16,23 @@
 // SPDX-License-Identifier: GPL-3.0-only
 pragma solidity ^0.6.12;
 
-import "./IFilter.sol";
+import "./BaseFilter.sol";
 
-contract CompoundCTokenFilter is IFilter {
+contract CompoundCTokenFilter is BaseFilter {
 
     bytes4 private constant CTOKEN_REPAY_BORROW_BEHALF = bytes4(keccak256("repayBorrowBehalf(address,uint256)"));
     bytes4 private constant ERC20_APPROVE = bytes4(keccak256("approve(address,uint256)"));
 
-    address internal immutable underlying;
+    address public immutable underlying;
 
     constructor (address _underlying) public {
         underlying = _underlying;
     }
 
-    function isValid(address _wallet, address _spender, address _to, bytes calldata _data) external view override returns (bool) {
+    function isValid(address /*_wallet*/, address _spender, address _to, bytes calldata _data) external view override returns (bool) {
         // disable ETH transfer for cErc20
-        if (underlying != address(0) && _data.length < 4) {
-            return false;
+        if (_data.length < 4) {
+            return (_data.length == 0) && (underlying == address(0));
         }
         bytes4 method = getMethod(_data);
         // cToken methods
@@ -43,13 +43,6 @@ contract CompoundCTokenFilter is IFilter {
         } else {
             // only allow an approve on the underlying 
             return (method == ERC20_APPROVE && underlying == _to);
-        }
-    }
-
-    function getMethod(bytes memory _data) internal pure returns (bytes4 method) {
-        // solhint-disable-next-line no-inline-assembly
-        assembly {
-            method := mload(add(_data, 0x20))
         }
     }
 }
