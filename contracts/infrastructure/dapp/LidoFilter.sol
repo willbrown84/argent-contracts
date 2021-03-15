@@ -28,9 +28,7 @@ contract LidoFilter is BaseFilter {
     }
     if(_spender == _to && _data.length >= 4) {
       bytes4 methodId = getMethod(_data);
-      if (methodId == SUBMIT) {
-        return true;
-      }
+      return (methodId == SUBMIT);
     }
   }
 }
