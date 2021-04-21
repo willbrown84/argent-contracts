@@ -92,8 +92,6 @@ contract WethExchange is IExchange {
     {
         address weth = Utils.wethAddress();
 
-        Utils.approve(address(weth), address(fromToken), fromAmount);
-
         if (address(fromToken) == weth){
             require(address(toToken) == Utils.ethAddress(), "Destination token should be ETH");
             IWETH(weth).withdraw(fromAmount);
